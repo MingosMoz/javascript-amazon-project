@@ -1,12 +1,16 @@
-import {cart, addToCart} from '../data/cart.js';
-import {products} from '../data/products.js';
-import {formatCurrency} from './utils/money.js';
+import { cart, addToCart } from '../data/cart.js';
+import { products, loadProducts } from '../data/products.js';
+import { formatCurrency } from './utils/money.js';
+
+loadProducts(renderProductsGrid);
+
+function renderProductsGrid() {
 
 
-let productsHTML = '';
+    let productsHTML = '';
 
-products.forEach((product) => {
-  productsHTML += ` 
+    products.forEach((product) => {
+        productsHTML += ` 
     <div class="product-container">
             <div class="product-image-container">
                 <img class="product-image"
@@ -58,12 +62,12 @@ products.forEach((product) => {
                 Add to Cart
             </button>
             </div>
-        `;  
-});
+        `;
+    });
 
-document.querySelector('.js-products-grid').innerHTML = productsHTML;
+    document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
-function updateCartQuantity() {
+    function updateCartQuantity() {
 
         let cartQuantity = 0;
 
@@ -75,11 +79,13 @@ function updateCartQuantity() {
 
         console.log(cartQuantity);
         console.log(cart);
-}
-document.querySelectorAll('.js-add-to-cart').forEach((button) => {
-    button.addEventListener('click', () => {
-        const productId = button.dataset.productId;
-       addToCart(productId);
-       updateCartQuantity();
+    }
+    document.querySelectorAll('.js-add-to-cart').forEach((button) => {
+        button.addEventListener('click', () => {
+            const productId = button.dataset.productId;
+            addToCart(productId);
+            updateCartQuantity();
+        });
     });
-});
+}
+
