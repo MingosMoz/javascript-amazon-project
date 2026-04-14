@@ -66,7 +66,7 @@ class Cart {
         this.saveToStorage();
     }
 
-    pdateDeliveryOption(productId, deliveryOptionId) {
+    updateDeliveryOption(productId, deliveryOptionId) {
         let matchingItem;
 
         this.cartItems.forEach((cartItem) => {
