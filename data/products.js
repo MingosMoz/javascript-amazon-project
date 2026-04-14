@@ -26,7 +26,7 @@ class Product {
     this.rating = productDetails.rating;
     this.priceCents = productDetails.priceCents;;
   }
-
+ 
   getStarsUrl() {
     return `images/ratings/rating-${this.rating.stars * 10}.png`;
   }
