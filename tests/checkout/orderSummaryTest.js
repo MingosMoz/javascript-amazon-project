@@ -12,7 +12,7 @@ describe('test suite: renderOrderSummary', () => {
             done();
         });
         });
-    });
+ 
 
     beforeEach(() => {
         spyOn(localStorage, 'setItem');
@@ -65,3 +65,4 @@ describe('test suite: renderOrderSummary', () => {
             
             document.querySelector('.js-test-container').innerHTML = '';
     });
+   });
