@@ -1,6 +1,6 @@
 import {formatCurrency} from "../script/utils/money.js";
 
-function loadProductsFetch() {
+export function loadProductsFetch() {
   const promise = fetch(
     'https://supersimplebackend.dev/products'
   ).then((response) => {
@@ -13,6 +13,8 @@ function loadProductsFetch() {
       return new Product(productDetails);
     });
     console.log('load products');
+  }).catch(() => {
+     console.log('Unexpected error. Please try again Later');
   });
 
 
@@ -129,9 +131,16 @@ console.log('load products');
 fun();
     });
 
+    xhr.addEventListener('error', (error) => {
+      console.log('Unexpected error. Please try again Later');
+    })
+
     xhr.open('GET', 'https://supersimplebackend.dev/products');
     xhr.send();
 }
+
+loadProducts(() => {}); 
+
 
 
 /*
